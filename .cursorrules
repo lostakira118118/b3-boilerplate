@@ -1,0 +1,140 @@
+# Cursor Rules for cc-frontend
+
+## CSS and Styling Guidelines
+
+### Dark and Light Mode Support
+- **ALWAYS** use semantic CSS classes that automatically support dark/light mode
+- Semantic color tokens are defined in `globals.css` and use CSS variables
+- Dark mode is handled automatically via `@media (prefers-color-scheme: dark)` in CSS variables
+- No need for `dark:` variants when using semantic classes (they adapt automatically)
+
+### Semantic Color Classes
+Always use semantic color classes instead of hardcoded colors. These are defined in `globals.css` and automatically support dark mode via CSS variables.
+
+**Background Colors:**
+- `bg-primary` / `bg-surface` - Primary background color (surface)
+- `bg-secondary` - Secondary background color
+- `bg-tertiary` - Tertiary background color
+- `bg-card` - Card background
+- `bg-muted` - Muted/subtle background
+
+**Text Colors:**
+- `text-primary` / `text-foreground` - Primary text color
+- `text-secondary` - Secondary text color
+- `text-tertiary` - Tertiary text color
+- `text-muted` - Muted text color
+- `text-inverse` - Inverse text (for dark backgrounds)
+
+**Border Colors:**
+- `border-primary` / `border-border` - Primary border
+- `border-secondary` - Secondary border
+- `border-muted` - Muted border
+
+**Note:** With Tailwind v4 and CSS variables, dark mode is handled automatically via `@media (prefers-color-scheme: dark)`. No need for `dark:` variants when using semantic classes!
+
+**Examples:**
+```tsx
+// ✅ GOOD - Uses semantic classes (dark mode handled automatically)
+<div className="bg-surface text-primary border border-border rounded-lg p-4 hover:bg-card transition-colors">
+
+// ✅ ALSO GOOD - Can use explicit dark mode variants if needed
+<div className="bg-surface dark:bg-surface-dark text-primary dark:text-primary-dark">
+
+// ❌ BAD - Hardcoded colors without dark mode support
+<div className="bg-white text-black border-gray-300">
+```
+
+### Component Styling Pattern
+When creating components, follow this pattern. Since semantic colors use CSS variables with automatic dark mode support, you typically don't need `dark:` variants:
+
+```tsx
+export function MyComponent() {
+  return (
+    <div className="
+      bg-surface
+      text-primary
+      border border-border
+      rounded-lg
+      p-4
+      hover:bg-card
+      transition-colors
+    ">
+      {/* Content */}
+    </div>
+  );
+}
+```
+
+**Note:** The semantic color classes automatically adapt to dark/light mode via CSS variables. Only use `dark:` variants if you need different behavior for a specific element.
+
+### Color Token Usage
+- Use semantic tokens defined in `globals.css`
+- Never hardcode hex colors in components
+- Semantic classes automatically support dark mode via CSS variables
+- Only use Tailwind's `dark:` prefix when you need different behavior for specific elements
+
+## Code Style
+
+### TypeScript/React
+- Use TypeScript for all new files
+- Use functional components with hooks
+- Prefer named exports for components
+- Use `'use client'` directive for client components in Next.js App Router
+
+### Environment Variables
+- Use `NEXT_PUBLIC_` prefix for client-side environment variables
+- Read from `process.env.NEXT_PUBLIC_*` in components
+- Never hardcode configuration values
+
+### File Organization
+- Components go in `app/components/`
+- Pages go in `app/[route]/page.tsx`
+- Utilities go in `app/lib/` or `app/utils/`
+- Types go in `app/types/` or alongside components
+
+### Import Order
+1. React/Next.js imports
+2. Third-party library imports
+3. Local component imports
+4. Utility/helper imports
+5. Type imports
+6. Styles
+
+## B3 SDK Integration
+
+### Authentication
+- Always wrap app with `B3ProviderWrapper` in layout
+- Use `useB3()` hook for authentication state
+- Use `SignInWithB3` component for login
+- Read partner ID from environment variables
+
+### Configuration
+- Store B3 config in environment variables
+- Use `getB3Chain()` helper for chain configuration
+- Never hardcode partner IDs or chain IDs
+
+## Best Practices
+
+### Error Handling
+- Always handle missing environment variables gracefully
+- Show user-friendly error messages
+- Log errors to console in development
+
+### Accessibility
+- Use semantic HTML elements
+- Include proper ARIA labels where needed
+- Ensure color contrast meets WCAG standards in both modes
+
+### Performance
+- Use Next.js Image component for images
+- Lazy load components when appropriate
+- Optimize bundle size
+
+## When Creating New Components
+
+1. **Use semantic classes** - `bg-primary` or `bg-surface` not `bg-white` or `bg-gray-100`
+2. **Dark mode is automatic** - Semantic classes automatically adapt via CSS variables
+3. **Test both modes** - Ensure component looks good in light and dark mode (toggle system preference)
+4. **Follow the pattern** - Use the component styling pattern above
+5. **Document props** - Add JSDoc comments for component props
+
